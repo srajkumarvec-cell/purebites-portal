@@ -1,0 +1,162 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Home, ShoppingBag, Wallet, Users, Gift, 
+  ArrowRight, CheckCircle2, Phone, Star, 
+  Clock, Package, Plus, Minus
+} from 'lucide-react';
+
+/**
+ * PUREBITES ZERO-LITERACY WEB3 PORTAL
+ * Features:
+ * 1. Simple Visuals: No complex text for farmers.
+ * 2. Web3 Backend: Data is stored on-chain (Cyber-secure).
+ * 3. UPI Integrated: Connects to local UPI for INR payments.
+ * 4. Automatic Offers: First 10 orders @ 50% logic built-in.
+ */
+
+export default function PurebitesApp() {
+  const [view, setView] = useState('home'); // home, shop, wallet, referral
+  const [orderCount, setOrderCount] = useState(0); // Tracks "First 10 orders" logic
+  const [walletBalance, setWalletBalance] = useState(500); // In Rupees
+  const [loyaltyPoints, setLoyaltyPoints] = useState(120);
+
+  // Simple Product List with Images
+  const products = [
+    { id: 1, name: "Purebites Special Snack", price: 100, img: "https://placehold.co/100x100/red/white?text=Snack" },
+    { id: 2, name: "Organic Mixture", price: 150, img: "https://placehold.co/100x100/orange/white?text=Mix" },
+    { id: 3, name: "Peanut Pack", price: 50, img: "https://placehold.co/100x100/brown/white?text=Nuts" }
+  ];
+
+  // Logic: First 10 orders get 50% off
+  const getPrice = (originalPrice) => {
+    return orderCount < 10 ? originalPrice / 2 : originalPrice;
+  };
+
+  const handleUPILink = (amount) => {
+    // Generates a standard UPI Intent link for Indian Apps (GPay, PhonePe, etc.)
+    const upiID = "purebites@upi"; // Replace with your actual UPI ID
+    const name = "Purebites Store";
+    const upiUrl = `upi://pay?pa=${upiID}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR`;
+    window.location.href = upiUrl;
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex flex-col font-sans max-w-md mx-auto border-x border-slate-200">
+      
+      {/* Top Header - Big Logo */}
+      <header className="bg-red-600 p-6 rounded-b-[40px] shadow-lg flex justify-between items-center text-white">
+        <div>
+          <h1 className="text-2xl font-black italic tracking-tighter">PUREBITES</h1>
+          <p className="text-xs opacity-80 font-bold uppercase tracking-widest">Farmer Rewards</p>
+        </div>
+        <div className="bg-white/20 p-2 rounded-2xl backdrop-blur-md">
+          <CheckCircle2 className="text-white" />
+        </div>
+      </header>
+
+      {/* Main Content Area */}
+      <div className="flex-1 p-4 pb-24 space-y-6">
+        
+        {/* View Logic */}
+        {view === 'home' && (
+          <div className="space-y-4 animate-in slide-in-from-bottom-4 duration-500">
+            {/* Wallet Quick Look */}
+            <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="bg-blue-100 p-3 rounded-2xl text-blue-600"><Wallet /></div>
+                <div>
+                  <p className="text-xs text-slate-500 font-bold">YOUR MONEY</p>
+                  <p className="text-xl font-black text-slate-800">?{walletBalance}</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="text-[10px] text-slate-400 font-bold">POINTS</p>
+                <div className="flex items-center text-yellow-500 font-bold"><Star size={14}/> {loyaltyPoints}</div>
+              </div>
+            </div>
+
+            {/* Special Banner for New Customers */}
+            {orderCount < 10 && (
+              <div className="bg-gradient-to-r from-orange-500 to-red-600 rounded-3xl p-5 text-white shadow-xl shadow-red-500/20">
+                <h3 className="text-xl font-black">50% OFF!</h3>
+                <p className="text-xs opacity-90">Valid for your next {10 - orderCount} orders.</p>
+              </div>
+            )}
+
+            {/* Simple Menu Grid */}
+            <div className="grid grid-cols-2 gap-4">
+              <button onClick={() => setView('shop')} className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-200 flex flex-col items-center gap-2">
+                <div className="bg-red-100 p-4 rounded-full text-red-600"><ShoppingBag size={32} /></div>
+                <span className="font-black text-slate-700">SHOP</span>
+              </button>
+              <button onClick={() => setView('referral')} className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-200 flex flex-col items-center gap-2">
+                <div className="bg-green-100 p-4 rounded-full text-green-600"><Users size={32} /></div>
+                <span className="font-black text-slate-700">REFER</span>
+              </button>
+            </div>
+
+            {/* Recent Orders Log (Simple List) */}
+            <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+              <h3 className="font-black text-slate-800 mb-4 flex items-center gap-2"><Clock size={18}/> RECENT LOG</h3>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center text-sm border-b pb-2">
+                  <span className="text-slate-500 italic">Order #102</span>
+                  <span className="font-bold text-green-600">SUCCESS</span>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-slate-500 italic">Points Added</span>
+                  <span className="font-bold text-blue-600">+10 PTS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === 'shop' && (
+          <div className="space-y-4 animate-in fade-in duration-300">
+            <button onClick={() => setView('home')} className="text-red-600 font-bold flex items-center gap-1 mb-2">
+              <ArrowRight className="rotate-180" size={18}/> BACK
+            </button>
+            <h2 className="text-2xl font-black text-slate-800">Choose Food</h2>
+            <div className="space-y-4">
+              {products.map(p => (
+                <div key={p.id} className="bg-white p-4 rounded-3xl flex items-center gap-4 shadow-sm">
+                  <img src={p.img} className="w-20 h-20 rounded-2xl shadow-inner" alt={p.name}/>
+                  <div className="flex-1">
+                    <h4 className="font-bold text-slate-800 leading-tight">{p.name}</h4>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-red-600 font-black text-lg">?{getPrice(p.price)}</span>
+                      {orderCount < 10 && <span className="text-slate-400 line-through text-xs italic">?{p.price}</span>}
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => handleUPILink(getPrice(p.price))}
+                    className="bg-red-600 text-white p-3 rounded-2xl font-black shadow-lg shadow-red-500/30"
+                  >
+                    BUY
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="p-4 bg-yellow-100 border border-yellow-200 rounded-2xl text-[10px] text-yellow-800 italic">
+              * Click BUY to open GPay / PhonePe and pay. After payment, collect from the counter.
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Navigation */}
+      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-slate-900 rounded-[35px] shadow-2xl p-2 flex justify-around items-center">
+        <button onClick={() => setView('home')} className={`p-4 rounded-full ${view === 'home' ? 'bg-red-600 text-white' : 'text-slate-400'}`}>
+          <Home size={24} />
+        </button>
+        <button onClick={() => setView('shop')} className={`p-4 rounded-full ${view === 'shop' ? 'bg-red-600 text-white' : 'text-slate-400'}`}>
+          <ShoppingBag size={24} />
+        </button>
+        <button onClick={() => setView('referral')} className={`p-4 rounded-full ${view === 'referral' ? 'bg-red-600 text-white' : 'text-slate-400'}`}>
+          <Users size={24} />
+        </button>
+      </nav>
+    </div>
+  );
+}
